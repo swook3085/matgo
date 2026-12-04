@@ -104,6 +104,10 @@ export function Home() {
           <input type="checkbox" checked={st.sound} onChange={(e) => set({ sound: e.target.checked })} />
         </label>
         <label className="row-set">
+          진동
+          <input type="checkbox" checked={st.vibration} onChange={(e) => set({ vibration: e.target.checked })} />
+        </label>
+        <label className="row-set">
           빠르게 진행
           <input type="checkbox" checked={st.speed === 'fast'} onChange={(e) => set({ speed: e.target.checked ? 'fast' : 'normal' })} />
         </label>

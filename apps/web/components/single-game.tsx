@@ -7,7 +7,7 @@ import { Board } from '@/components/game/board'
 import { MissionIntro } from '@/components/game/mission-intro'
 import { Result } from '@/components/game/result'
 import { Modal } from '@/components/modal'
-import { aiDelay, beep, loadSettings } from '@/lib/settings'
+import { aiDelay, playTurnFeedback, loadSettings } from '@/lib/settings'
 import { recordGame } from '@/lib/stats'
 import { read, write } from '@/lib/storage'
 import { addMoney, IWallet, loadWallet } from '@/lib/wallet'
@@ -63,7 +63,7 @@ export function SingleGame({ mode, unit }: { mode: TMode; unit: number }) {
     if (!s || !wallet) return
     try {
       const n = applyAction(s, player, a)
-      beep(n.turn?.took.length ? 660 : 440)
+      playTurnFeedback(n.turn?.took.length ? 660 : 440)
       commit(n, wallet)
     } catch (e) {
       // 화면이 막아야 하는 입력이 들어온 경우. 상태는 그대로 둔다

@@ -7,7 +7,7 @@ import { Board } from '@/components/game/board'
 import { MissionIntro } from '@/components/game/mission-intro'
 import { Result } from '@/components/game/result'
 import { Modal } from '@/components/modal'
-import { beep } from '@/lib/settings'
+import { playTurnFeedback } from '@/lib/settings'
 import { Lobby } from './lobby'
 import { useRoom } from './use-room'
 
@@ -22,7 +22,7 @@ export function OnlineGame({ code }: { code: string }) {
     return () => clearInterval(id)
   }, [])
   useEffect(() => {
-    if (state?.view?.turn) beep(state.view.turn.took.length ? 660 : 440)
+    if (state?.view?.turn) playTurnFeedback(state.view.turn.took.length ? 660 : 440)
   }, [state?.seq, state?.view?.turn])
 
   if (fatal)
