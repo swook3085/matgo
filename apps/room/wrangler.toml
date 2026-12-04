@@ -1,0 +1,23 @@
+name = "matgo-room"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+[vars]
+# 허용할 웹 출처(쉼표 구분). 운영에서는 실제 도메인만 둔다
+ALLOWED_ORIGINS = "http://localhost:3100"
+TURN_MS = "20000"
+AWAY_MS = "60000"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "matgo"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
