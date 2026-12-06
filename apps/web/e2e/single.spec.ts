@@ -1,6 +1,6 @@
 import { expect, Page, test } from '@playwright/test'
 
-const SHOTS = '/private/tmp/claude-501/s/055884149723/scratchpad/shots'
+const SHOTS = 'test-results/shots'
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
